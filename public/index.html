@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Book, view, and cancel appointments online.">
+  <title>Atelier — Appointment booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="topline"><i></i> APPOINTMENTS MADE SIMPLE <span>/</span> BOOK ONLINE, ANYTIME</div>
+  <header class="header">
+    <a class="logo" href="/"><b>a.</b> atelier<span>.</span></a>
+    <nav><a href="#booking">Book a visit</a><a href="#manage">Manage booking</a><a href="#details">How it works</a></nav>
+    <a class="header-link" href="#booking">Make an appointment ↗</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow">— YOUR TIME, WELL SPENT</div><h1>A little time<br>for <em>you.</em></h1>
+        <p>Good things happen when you make space for them. Choose a time that works for you and leave the rest to us.</p>
+        <a class="button dark" href="#booking">Book your appointment <span>→</span></a>
+        <small class="promise">✓ Simple booking · Easy cancellations · No double bookings</small>
+      </div>
+      <div class="hero-art"><div class="orb"></div><div class="calendar">
+        <div class="calendar-top">YOUR CALENDAR <span>•••</span></div><h3>Make time for what matters.</h3>
+        <div class="days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+          <b>08</b><b>09</b><b class="chosen">10</b><b>11</b><b>12</b><b>13</b><b>14</b><b>15</b><b>16</b><b>17</b><b>18</b><b>19</b><b>20</b><b>21</b>
+        </div><div class="reserved"><i>✓</i><span><strong>Your time is reserved</strong><small>One less thing to think about.</small></span></div>
+      </div><div class="art-note">A MOMENT, JUST FOR YOU</div><div class="art-star">✳</div></div>
+    </section>
+    <section class="trust" id="details">
+      <div><i>◷</i><span><b>Pick your time</b><small>See available slots instantly</small></span></div>
+      <div><i>⌁</i><span><b>You're in control</b><small>Manage or cancel with ease</small></span></div>
+      <div><i>✓</i><span><b>One slot, one booking</b><small>Protected against double bookings</small></span></div>
+    </section>
+    <section class="booking-section" id="booking">
+      <div class="intro"><div class="eyebrow">— LET'S GET YOU BOOKED</div><h2>Choose your<br><em>moment.</em></h2>
+        <p>Appointments are available every day, 9:00 AM–5:00 PM, in 30-minute slots.</p>
+        <div class="hours"><i>◷</i><span><b>Opening hours</b><small>Daily · 9:00 AM – 5:00 PM</small></span></div>
+      </div>
+      <div class="booking-card">
+        <div class="card-heading"><span><small>YOUR APPOINTMENT</small><h3>Reserve a time</h3></span><b>01 <i>/ 02</i></b></div>
+        <form id="booking-form" novalidate>
+          <label for="customer-name">Full name</label><input id="customer-name" maxlength="80" autocomplete="name" placeholder="e.g. Alex Morgan" required><div class="field-error" id="name-error"></div>
+          <label for="booking-date">Choose a date</label><input id="booking-date" type="date" required><div class="field-error" id="date-error"></div>
+          <div class="slot-head"><label>Available times</label><span id="slot-date-label">Select a date first</span></div>
+          <div class="slots" id="time-slots" aria-live="polite"><div class="placeholder">Choose a date to see available times.</div></div>
+          <input id="selected-time" type="hidden"><div class="field-error" id="time-error"></div>
+          <div class="message" id="booking-message" role="status" aria-live="polite"></div>
+          <button class="button green" id="book-button" type="submit">Confirm appointment <span>→</span></button>
+          <p class="fine-print">⌑ Your appointment is confirmed only after the server reserves the slot.</p>
+        </form>
+      </div>
+    </section>
+    <section class="manage" id="manage">
+      <div><div class="eyebrow">— PLANS CHANGE. NO PROBLEM.</div><h2>Need to make<br>a <em>change?</em></h2><p>Enter the booking reference from your confirmation and the name used to reserve it. You can cancel your appointment here.</p></div>
+      <form id="cancel-form" class="cancel-card" novalidate>
+        <div class="cancel-title"><i>↺</i><span><b>Manage your appointment</b><small>Cancel an existing reservation</small></span></div>
+        <label for="cancel-id">Booking reference</label><input id="cancel-id" placeholder="Paste your booking reference" required>
+        <label for="cancel-name">Full name</label><input id="cancel-name" maxlength="80" placeholder="Name used for the booking" required>
+        <div class="message" id="cancel-message" role="status" aria-live="polite"></div>
+        <button class="button outline" type="submit">Cancel appointment <span>→</span></button>
+      </form>
+    </section>
+    <section class="closing"><span>✳</span><p>Make a little room in your day.<br><em>We'll be right here.</em></p><span>✳</span></section>
+  </main>
+  <footer><a class="logo" href="/"><b>a.</b> atelier<span>.</span></a><span>Thoughtful time, simply booked.</span><span>© <span id="year"></span> Atelier · Booking demo</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

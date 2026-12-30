@@ -1,0 +1,15 @@
+{
+  "name": "atelier-appointment-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express and SQLite appointment booking app with database-enforced double-booking protection",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "test:concurrency": "node scripts/test-concurrency.js"
+  },
+  "engines": { "node": ">=20.9.0" },
+  "dependencies": { "sql.js": "^1.13.0", "express": "^4.21.2" }
+}
